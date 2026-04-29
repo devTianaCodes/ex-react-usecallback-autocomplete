@@ -1,0 +1,47 @@
+.app {
+  min-height: 100vh;
+  padding: 60px 24px;
+}
+
+.autocomplete {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.autocomplete h1 {
+  margin: 0 0 20px;
+  font-size: 2rem;
+}
+
+.autocomplete input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.suggestions {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.suggestions li {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eeeeee;
+  cursor: pointer;
+}
+
+.suggestions li:last-child {
+  border-bottom: 0;
+}
+
+.suggestions li:hover {
+  background-color: #f5f5f5;
+}
