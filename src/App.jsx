@@ -1,30 +1,41 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { debounce } from 'lodash'
 import './App.css'
 
 function App() {
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
 
-  const fetchProducts = async (query) => {
 
+  const fetchProducts = async (query) => {
     // Se l'input e vuoto, svuoto la lista e fermo la funzione.
-    if (!query.trim()) { 
+    if (!query.trim()) {
       setSuggestions([])
       return
     }
-
     try {
       const res = await fetch(`http://localhost:3333/products?search=${query}`)
       const data = await res.json()
       setSuggestions(data)
+
+      console.log("api")
+
     } catch (error) {
       console.error(error)
     }
   }
 
+  // Debounce: la ricerca parte solo dopo 300ms di pausa 
+  const debouncedFetchProducts = useCallback(debounce(fetchProducts, 300),
+    []) // dipendenza vuota perché debounce restituisce una funzione stabile che non cambia ad ogni render
+
   useEffect(() => {
-    fetchProducts(query)
-  }, [query])
+    debouncedFetchProducts(query)
+
+    return () => debouncedFetchProducts.cancel()// Cancello eventuali ricerche in attesa quando query cambia
+
+  }, [query, debouncedFetchProducts]) // dipendenza da query per eseguire la ricerca ad ogni modifica dell'input,
+  //  e da debouncedFetchProducts per assicurarsi che la funzione debounce sia aggiornata se dovesse cambiare 
 
   return (
     <main className="app">
