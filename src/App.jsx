@@ -17,13 +17,15 @@ function App() {
       const res = await fetch(`http://localhost:3333/products?search=${query}`)
       const data = await res.json()
       setSuggestions(data)
+
+      console.log("api");
+
     } catch (error) {
       console.error(error)
     }
   }
 
   // Debounce: la ricerca parte solo dopo 300ms di pausa.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedFetchProducts = useCallback(debounce(fetchProducts, 300),
     []) // dipendenza vuota perché debounce restituisce una funzione stabile che non cambia ad ogni render
 
