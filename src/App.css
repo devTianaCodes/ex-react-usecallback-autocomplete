@@ -1,40 +1,60 @@
 .app {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
   min-height: 100vh;
-  padding: 60px 24px;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgb(248 250 252 / 50%), rgb(248 250 252 / 50%)),
+    url("./assets/shopping-background.png") center / cover no-repeat;
 }
 
 .autocomplete {
   width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
+  max-width: 540px;
+  padding: 28px;
+  border: 1px solid rgb(226 232 240 / 80%);
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 92%);
+  box-shadow: 0 16px 40px rgb(15 23 42 / 12%);
 }
 
 .autocomplete h1 {
   margin: 0 0 20px;
+  color: #172033;
   font-size: 2rem;
 }
 
 .autocomplete input {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #cccccc;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
+  color: #172033;
   font-size: 1rem;
+  outline: none;
+}
+
+.autocomplete input:focus {
+  border-color: #0d7f72;
+  box-shadow: 0 0 0 3px rgb(13 127 114 / 14%);
 }
 
 .suggestions {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid #cccccc;
+  border: 1px solid #d7dee8;
   border-radius: 6px;
   background-color: #ffffff;
   overflow: hidden;
+  box-shadow: 0 10px 24px rgb(15 23 42 / 8%);
 }
 
 .suggestions li {
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid #eeeeee;
+  color: #263244;
   cursor: pointer;
 }
 
