@@ -2,27 +2,28 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
-
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
 
-  useEffect(() => {
-    // Se l'utente cancella il testo, svuotiamo subito i suggerimenti.
-    if (!query.trim()) {
+  const fetchProducts = async (query) => {
+
+    // Se l'input e vuoto, svuoto la lista e fermo la funzione.
+    if (!query.trim()) { 
       setSuggestions([])
       return
     }
 
-    // Debounce: aspettiamo mezzo secondo prima di chiamare l'API.
-    const timer = setTimeout(() => {
-      fetch(`http://localhost:3333/products?search=${query}`)
-        .then((res) => res.json())
-        .then((data) => setSuggestions(data))
-        .catch((error) => console.error(error))
-    }, 500)
+    try {
+      const res = await fetch(`http://localhost:3333/products?search=${query}`)
+      const data = await res.json()
+      setSuggestions(data)
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
-    // Cleanup: se query cambia, cancelliamo il timer precedente.
-    return () => clearTimeout(timer)
+  useEffect(() => {
+    fetchProducts(query)
   }, [query])
 
   return (
@@ -47,7 +48,6 @@ function App() {
       </div>
     </main>
   )
-  
 }
 
 export default App
